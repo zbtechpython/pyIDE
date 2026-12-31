@@ -20,7 +20,7 @@ jobs:
           sudo apt-get install -y build-essential pkg-config
           git clone --depth 1 --branch 3.13 https://github.com/python/cpython.git cpython-src
           cd cpython-src
-          python3 Android/android.py --ndk $ANDROID_NDK_HOME --api 26 arm64-v8a
+          python3 Android/android.py build
           mkdir -p ../app/src/main/jniLibs/arm64-v8a
           mkdir -p ../app/src/main/cpp/python/include
           mkdir -p ../app/src/main/assets/python313/lib
