@@ -26,7 +26,9 @@ jobs:
           mkdir -p ../app/src/main/assets/python313/lib
           ls cross-build/x86_64-linux-android/prefix/lib/libpython*
           cp cross-build/x86_64-linux-android/prefix/lib/libpython3.13.so ../app/src/main/jniLibs/arm64-v8a/libpython3.13.so
-          cp -r cross-build/x86_64-linux-android/prefix/include/python3.13/* ../app/src/main/cpp/python/include/
+          cp -r Include/* ../app/src/main/cpp/python/include/
+          cp -r cross-build/x86_64-linux-android/prefix/include/python3.13/* ../app/src/main/cpp/python/include/ || true
+          ls ../app/src/main/cpp/python/include/Python.h
           cp -r cross-build/x86_64-linux-android/prefix/lib/python3.13 ../app/src/main/assets/python313/lib/
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
