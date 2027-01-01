@@ -30,6 +30,9 @@ jobs:
           cp -r cross-build/aarch64-linux-android/prefix/include/python3.13/* ../app/src/main/cpp/python/include/python3.13/ || true
           ls ../app/src/main/cpp/python/include/python3.13/Python.h
           cp -r cross-build/aarch64-linux-android/prefix/lib/python3.13 ../app/src/main/assets/python313/lib/
+          mkdir -p ../CPython-Compiled
+          cp cross-build/aarch64-linux-android/prefix/lib/libpython3.13.so ../CPython-Compiled/
+          cp -r cross-build/aarch64-linux-android/prefix/lib/python3.13 ../CPython-Compiled/
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
@@ -41,3 +44,8 @@ jobs:
         with:
           name: PyIDE-APK
           path: app/build/outputs/apk/debug/*.apk
+      - name: Upload CPython Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: CPython-Compiled-Files
+          path: CPython-Compiled/
